@@ -1,29 +1,72 @@
 "use strict";
 const byId = id => document.getElementById(id);
-const isWindows=/Windows/i.test(navigator.userAgent);
-function showFirstOpenGuide(){
-  byId(isWindows ? "windows-guide" : "first-open-guide").open=true;
+const guides = { mac: byId("first-open-guide"), windows: byId("windows-guide") };
+const platformButtons = document.querySelectorAll("[data-platform]");
+
+function selectPlatform(platform) {
+  for (const button of platformButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.platform === platform));
+  }
+  for (const item of document.querySelectorAll("[data-for]")) {
+    item.hidden = item.dataset.for !== platform;
+  }
+  byId("platform-guide").href = "#" + guides[platform].id;
+  byId("download-status").textContent = "";
 }
-if(isWindows){
-  byId("windows-guide").open=true;
-  byId("first-open-guide").open=false;
-  byId("download-windows").classList.replace("secondary","primary");
-  byId("download").classList.replace("primary","secondary");
-  for(const link of document.querySelectorAll('a[href="#first-open-guide"]'))link.href="#windows-guide";
+
+function openGuide(hash) {
+  const platform = Object.keys(guides).find(name => hash === "#" + guides[name].id);
+  if (!platform) return;
+  selectPlatform(platform);
+  guides[platform].open = true;
+  guides[platform].scrollIntoView({ block: "start" });
 }
-for(const link of document.querySelectorAll('a[href="#windows-guide"]'))link.addEventListener("click",()=>{byId("windows-guide").open=true;});
-if(location.hash==="#windows-guide")byId("windows-guide").open=true;
-for(const link of document.querySelectorAll('a[href="#first-open-guide"]'))link.addEventListener("click",showFirstOpenGuide);
-if(location.hash==="#first-open-guide")showFirstOpenGuide();
-byId("download").addEventListener("click", () => {
-  byId("first-open-guide").open=true;
-  byId("download-status").textContent = "下载后解压，双击“启动.command”。若提示“Apple 无法验证”，请按下方首次打开步骤操作。";
-});
-byId("download-windows").addEventListener("click",()=>{
-  byId("windows-guide").open=true;
-  byId("download-status").textContent="请完整解压，再双击“启动.cmd”。首次使用先按下方说明准备 Apple 手机连接服务。";
-});
-if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) byId("mobile-notice").hidden=false;
+
+selectPlatform(/Windows/i.test(navigator.userAgent) ? "windows" : "mac");
+byId("platform-picker").hidden = false;
+for (const button of platformButtons) {
+  button.addEventListener("click", () => {
+    selectPlatform(button.dataset.platform);
+    if (Object.values(guides).some(guide => location.hash === "#" + guide.id)) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
+}
+for (const link of document.querySelectorAll('a[href="#windows-guide"], a[href="#first-open-guide"]')) {
+  link.addEventListener("click", () => openGuide(link.hash));
+}
+window.addEventListener("hashchange", () => openGuide(location.hash));
+openGuide(location.hash);
+
+for (const link of document.querySelectorAll(".download-actions a")) {
+  link.addEventListener("click", () => {
+    const filename = link.dataset.for === "windows" ? "启动.cmd" : "启动.command";
+    byId("download-status").textContent = "下载后完整解压，双击“" + filename + "”。首次启动请保持联网，等待地图打开。";
+  });
+}
+
+const onPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (onPhone) {
+  byId("mobile-notice").hidden = false;
+  byId("console-card").hidden = true;
+  byId("copy-site").addEventListener("click", async () => {
+    const address = new URL("./", location.href).href;
+    const fallback = byId("share-address");
+    try {
+      await navigator.clipboard.writeText(address);
+      fallback.hidden = true;
+      byId("copy-status").textContent = "已复制，可发到电脑。";
+    } catch {
+      fallback.value = address;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      byId("copy-status").textContent = "请长按复制下方网址。";
+    }
+  });
+}
+
 byId("address-form").addEventListener("submit", event => {
   event.preventDefault();
   const status=byId("address-status");

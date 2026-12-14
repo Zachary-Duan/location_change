@@ -4,32 +4,59 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="下载后双击启动，自动准备连接组件。默认地图无需 Key，在自己的 Mac 或 Windows 电脑上连接 iPhone 并选择测试位置。">
   <title>iPhone 定位 · 公共入口</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./site.css"><script src="./site.js" defer></script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./site.css?v=eb566ad63157"><script src="./site.js?v=3844cd91a978" defer></script>
 </head>
 <body>
   <div class="shell">
-    <header><a class="brand" href="./" aria-label="iPhone 定位首页"><span class="brand-mark" aria-hidden="true">◎</span><span>iPhone 定位<small>公开访问入口</small></span></a><nav class="help-links" aria-label="使用指引"><a class="quiet-link" href="#first-open-guide">首次打开</a><a class="quiet-link" href="#questions">使用帮助</a></nav></header>
+    <header><a class="brand" href="./" aria-label="iPhone 定位首页"><span class="brand-mark" aria-hidden="true">◎</span><span>iPhone 定位<small>公开访问入口</small></span></a><nav class="help-links" aria-label="使用指引"><a class="quiet-link" id="platform-guide" href="#first-open-guide">首次打开</a><a class="quiet-link" href="#questions">使用帮助</a></nav></header>
     <main>
-      <div class="page-heading"><div><p class="eyebrow">地图选点 · 本机连接</p><h1>下载一次，<br class="mobile-break">双击打开。</h1><p class="intro">自动准备运行组件，默认地图免配置。连接 iPhone 后，直接搜索选点。</p></div><span class="platform">Mac / Windows</span></div>
+      <div class="page-heading">
+        <div>
+          <h1>在电脑上设置 iPhone 测试位置</h1>
+          <p class="intro">助手会自动识别通过 USB 连接的 iPhone。选好地点，点“开始模拟”即可。</p>
+        </div>
+      </div>
       <div class="workspace">
         <section class="setup-panel" aria-labelledby="setup-heading">
-          <div class="section-heading"><h2 id="setup-heading">开始使用</h2><span>三个步骤</span></div>
-          <div id="mobile-notice" class="mobile-notice" hidden>你可以在手机上浏览这个网站。连接和修改定位需要在电脑上完成，请把网址发到自己的 Mac 或 Windows 电脑后继续。</div>
+          <div id="mobile-notice" class="mobile-notice" hidden>
+            <strong>请在电脑上继续</strong>
+            <p>手机可以查看说明。请把网址发到自己的 Mac 或 Windows 电脑，再连接 iPhone。</p>
+            <button type="button" class="button secondary" id="copy-site">复制网址</button>
+            <span class="copy-status" id="copy-status" role="status"></span>
+            <input id="share-address" type="text" aria-label="网站地址" readonly hidden>
+          </div>
+          <div class="section-heading setup-heading">
+            <h2 id="setup-heading">首次使用</h2>
+            <div class="platform-picker" role="group" aria-label="选择电脑系统" id="platform-picker" hidden>
+              <button type="button" data-platform="mac" aria-pressed="false">Mac</button>
+              <button type="button" data-platform="windows" aria-pressed="false">Windows</button>
+            </div>
+          </div>
           <ol class="steps">
-            <li><span class="step-number">01</span><div class="step-content"><h3>下载并启动助手</h3><p>按电脑系统下载，完整解压后启动。Mac 双击 <code>启动.command</code>，Windows 双击 <code>启动.cmd</code>；无需手动安装 Python。</p><div class="download-actions"><a id="download" class="button primary" href="./downloads/iphone-location-mac.zip" download="iPhone定位-Mac连接助手.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载 Mac 版</a><a id="download-windows" class="button secondary" href="./downloads/iphone-location-windows.zip?v=be8b447e9d20" download="iPhone定位-Windows连接助手.zip">下载 Windows 版</a></div><p class="meta">Mac：macOS 13+ · Windows：10（22H2）/ 11，Intel / AMD 64 位</p><p id="download-status" class="inline-status" role="status" aria-live="polite"></p><details id="windows-guide" class="first-open-guide">
-                <summary>Windows 首次使用</summary>
-                <ol class="permission-steps windows-steps">
-                  <li><strong>完整解压，双击“启动.cmd”</strong><span>右键下载的 ZIP，选择“全部解压”，保存到自己的“下载”或“文档”文件夹。</span></li>
-                  <li><strong>等待地图自动打开</strong><span>首次启动请保持联网，让助手准备运行组件。使用地图时保持启动窗口开启。</span></li>
-                  <li><strong>连接 iPhone，点击“刷新设备”</strong><span>用支持数据传输的 USB 线连接并解锁手机，按提示选择“信任”。在地图控制台点击“刷新设备”，选中自己的 iPhone。</span></li>
-                  <li><strong>准备连接</strong><span>根据手机提示开启开发者模式并完成重启确认，然后点击“准备连接”。</span></li>
-                </ol>
-                <p class="guide-note">Windows 版目前为测试版，尚未完成 Windows 实机验证。简易连接推荐 iOS 17.4 或更新版本，暂不支持 iOS 17.0–17.3.x 和 Windows ARM。iOS 13–16 使用旧版连接方式，具体效果需在设备上确认。</p>
+            <li><span class="step-number">01</span><div class="step-content">
+              <h3>下载并启动助手</h3>
+              <p data-for="mac">解压后双击 <code>启动.command</code>，等待地图自动打开。</p>
+              <p data-for="windows">右键 ZIP，选“全部解压”，双击 <code>启动.cmd</code>，等待地图自动打开。</p>
+              <div class="download-actions">
+                <a id="download" data-for="mac" class="button primary" href="./downloads/iphone-location-mac.zip?v=404baf3d7f29" download="iPhone定位-Mac连接助手.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载 Mac 版</a>
+                <a id="download-windows" data-for="windows" class="button primary" href="./downloads/iphone-location-windows.zip?v=c51c79c43ee6" download="iPhone定位-Windows连接助手.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载 Windows 版</a>
+              </div>
+              <p class="meta" data-for="mac">适用于 macOS 13 及以上版本，支持 Apple 芯片和 Intel 芯片。</p>
+              <p class="meta" data-for="windows">测试版 · Windows 10（22H2）或 11，Intel / AMD 64 位，建议搭配 iOS 17.4 及以上版本。</p>
+              <p id="download-status" class="inline-status" role="status"></p>
+              <details><summary>已安装旧版，如何保留配置更新？</summary>
+                <p>先停止模拟，确认手机位置恢复后关闭助手。解压新版，打开里面的助手文件夹，把其中的文件和文件夹复制到原助手目录，替换同名文件。保留原来的 <code>.runtime</code> 和 <code>.venv</code>，再从原目录启动。</p>
+              </details>
+              <details id="windows-guide" class="first-open-guide" data-for="windows">
+                <summary>Windows 首次使用与连接排查</summary>
+                <p class="guide-intro">若地图一直没识别到手机，请解锁 iPhone，在“Apple 设备”或 iTunes 里确认能看到这台手机，再回到地图点“刷新设备”。</p>
+                <p class="guide-note">Windows 版尚待实机验证。暂不支持 iOS 17.0–17.3.x 和 Windows ARM。iOS 13–16 使用旧版连接方式。</p>
                 <details class="guide-troubleshooting"><summary>无法连接 Apple 手机服务？</summary><p>按 Win + R，输入 <code>services.msc</code>，查看 Apple Mobile Device Service。找到服务时，按 <a href="https://support.apple.com/zh-cn/102347" target="_blank" rel="noopener noreferrer">Apple 的服务恢复步骤 ↗</a> 启动或重启它。若列表中找不到服务且控制台仍无法连接，从 <a href="https://www.apple.com/itunes/download/win64" target="_blank" rel="noopener noreferrer">Apple 下载 64 位 iTunes ↗</a> 安装所需组件。完成后重新连接手机，回到控制台点“刷新设备”。</p><p>如果只提示未检测到 iPhone，先检查数据线、解锁状态和信任提示，然后刷新。</p></details>
                 <details class="guide-troubleshooting"><summary>Windows 提示阻止运行？</summary><p>当前助手未签名。如果只是 SmartScreen 的“Windows 已保护你的电脑”，请先核对下载来源和文件；确认可信后，可在“更多信息”中选择“仍要运行”。如果没有该选项、设备受组织管理或明确报告病毒，请保留提示并联系管理员或反馈问题，无需关闭系统安全保护。</p></details>
                 <a class="quiet-link" href="https://support.apple.com/zh-cn/108643" target="_blank" rel="noopener noreferrer">Apple：电脑无法识别 iPhone 时 ↗</a>
-              </details><details id="first-open-guide" class="first-open-guide" open>
-                <summary>首次打开被 macOS 拦截？</summary>
+              </details>
+              <details id="first-open-guide" class="first-open-guide" data-for="mac">
+                <summary>macOS 提示无法验证？查看图解</summary>
                 <p class="guide-intro">如果看到“未打开‘启动.command’”或“Apple 无法验证”的提示，按下面 4 步操作。</p>
                 <ol class="permission-steps">
                   <li><strong>在提示窗口点击“完成”</strong><span>保留下载文件，继续下一步。</span></li>
@@ -57,17 +84,21 @@
                 <details class="guide-troubleshooting"><summary>没有看到“仍要打开”？</summary><p>重新双击“启动.command”，再返回“隐私与安全性”查看。受公司或学校管理的 Mac 可能需要管理员协助。此说明仅适用于“无法验证”提示；“将损坏电脑”或“文件已损坏”需要另行检查。</p></details>
                 <a class="quiet-link" href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">查看 Apple 官方说明 ↗</a>
               </details></div></li>
-            <li><span class="step-number">02</span><div class="step-content"><h3>连接 iPhone</h3><p>用数据线连接到自己的电脑，解锁并信任电脑。开启开发者模式后，在控制台点击“准备连接”。</p><details><summary>在哪里开启开发者模式？</summary><p>在 iPhone 的“设置 → 隐私与安全性 → 开发者模式”中开启，按提示重启并确认。若看不到入口，先确认电脑能识别并信任手机，点击“准备连接”后再查看；Mac 还可通过 Xcode 配对。</p></details></div></li>
-            <li><span class="step-number">03</span><div class="step-content"><h3>在地图上选择地点</h3><p>默认地图自动打开，无需申请 Key。搜索地点或点击地图，点击“开始模拟”。结束后点击“停止模拟”，在手机上确认恢复。</p><div class="flow" aria-label="操作顺序"><span>搜索地点</span><span aria-hidden="true">→</span><span>选择目标</span><span aria-hidden="true">→</span><span>开始模拟</span></div></div></li>
+            <li><span class="step-number">02</span><div class="step-content"><h3>用数据线连接 iPhone</h3>
+              <p>解锁手机，按提示点“信任”。助手会自动识别设备。若连接了多台，请选中自己的 iPhone。</p>
+              <details><summary>没有识别到 iPhone？</summary><p>确认数据线支持传输数据，换一个 USB 接口，再点“刷新设备”。如果刚重启过手机，先解锁并确认信任。<a href="https://support.apple.com/zh-cn/108643" target="_blank" rel="noopener noreferrer">查看 Apple 连接指引 ↗</a></p></details><details><summary>在哪里开启开发者模式？</summary><p>在 iPhone 的“设置 → 隐私与安全性 → 开发者模式”中开启，按提示重启并确认。若看不到入口，先确认电脑能识别并信任手机，点击“更多操作 → 准备连接”后再查看；Mac 还可通过 Xcode 配对。</p></details></div></li>
+            <li><span class="step-number">03</span><div class="step-content"><h3>选地点，点“开始模拟”</h3>
+              <p>搜索地点或直接点击地图。助手会自动准备连接。首次使用若需开启开发者模式，请按提示重启手机，解锁后再点一次“开始模拟”。结束时点“停止模拟”，在手机上确认位置已恢复。</p>
+              <details><summary>可以提前准备连接吗？</summary><p>可以。识别到手机后，点控制台里的“更多操作 → 准备连接”。首次可能需要下载支持文件，请保持联网。</p></details></div></li>
           </ol>
         </section>
         <aside class="side-panel">
-          <section class="connect-card" aria-labelledby="connect-heading"><div class="small-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg></div><h2 id="connect-heading">已经启动助手？</h2><p>打开这台电脑上的地图控制台，继续操作。</p><a id="open-console" class="button secondary" href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">打开本机控制台 <span aria-hidden="true">↗</span></a><p class="meta">这里只打开你的电脑，不会连接网站维护者的设备。</p><details class="address-details"><summary>助手显示的是其他地址</summary><form id="address-form"><label for="local-address">粘贴启动窗口里的本机网址</label><input id="local-address" type="url" value="http://127.0.0.1:8765/" autocomplete="off" spellcheck="false" required><button class="button secondary" type="submit">使用这个地址</button></form><p id="address-status" class="inline-status" role="status" aria-live="polite"></p></details></section>
+          <section id="console-card" class="connect-card" aria-labelledby="connect-heading"><div class="small-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg></div><h2 id="connect-heading">已经启动助手？</h2><p>如果刚才关掉了地图，可以从这里重新打开。</p><a id="open-console" class="button secondary" href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">打开本机控制台 <span aria-hidden="true">↗</span></a><p class="meta">使用时请保持助手的启动窗口开启。</p><details class="address-details"><summary>助手显示的是其他地址</summary><form id="address-form"><label for="local-address">粘贴启动窗口里的本机网址</label><input id="local-address" type="url" value="http://127.0.0.1:8765/" autocomplete="off" spellcheck="false" required><button class="button secondary" type="submit">使用这个地址</button></form><p id="address-status" class="inline-status" role="status" aria-live="polite"></p></details></section>
           <section class="requirements"><h2>使用前准备</h2><ul><li><strong>一台电脑与数据线</strong><span>Mac 或 Windows 10（22H2）/ 11（Intel / AMD 64 位）。纯手机网页不能修改系统定位。</span></li><li><strong>首次启动保持联网</strong><span>运行组件自动下载到助手目录，后续打开无需重复安装。</span></li><li><strong>地图直接可用</strong><span>免配置地图支持搜索和选点。需要高德时，可在控制台“地图设置”中切换。</span></li></ul></section>
           <p class="privacy-note">配对信息保存在自己的电脑。默认地图请求发给 OpenStreetMap，搜索词发给 Photon；使用高德时，请求发给高德。</p>
         </aside>
       </div>
-      <section class="faq" id="questions" aria-labelledby="faq-heading"><div class="section-heading"><h2 id="faq-heading">常见问题</h2><span>遇到问题，从这里开始</span></div><div class="faq-grid"><details><summary>打开网站就能修改手机定位吗？</summary><p>网站提供公开下载和使用入口。实际的定位操作在你自己的电脑上执行，需要启动连接助手并通过 USB 连接自己的 iPhone。网页本身不能直接修改 iPhone 系统定位。</p></details><details><summary>现在还要申请高德 Key 吗？</summary><p>不需要。默认使用免配置地图，打开即可搜索、选点。如果更习惯高德，可以在“地图设置”中切换并填写自己的 Key；这是可选项。</p><p>免配置地图依赖公共服务，中文地点覆盖、网络可用性可能与高德不同。搜索不到时，可以补充城市名称、点击地图选点，或切换高德。</p></details><details><summary>助手启动失败，或本机页面打不开？</summary><p>Mac 需要 macOS 13+，Windows 需要 10 / 11 的 Intel / AMD 64 位系统。保持启动窗口开启。首次自动下载组件需要网络；下载中断时重新双击启动即可重试。默认端口被占用时，助手会自动选择其他端口并打开页面。可以把启动窗口里显示的新网址填入上方“其他地址”。</p><p>看到“Apple 无法验证”的提示时，请按下载按钮下方的<a href="#first-open-guide">首次打开步骤</a>操作。当前 Mac 助手未签名和公证，需要由使用者在自己的 Mac 上确认。如果 Windows 控制台能打开但读不到 iPhone，请先点“刷新设备”，再按 <a href="#windows-guide">Windows 首次使用</a> 中对应的提示排查。</p></details><details><summary>支持所有 iPhone 和 App 吗？</summary><p>Windows 简易版推荐 iOS 17.4+，暂不支持 iOS 17.0–17.3.x；Windows ARM 暂不支持。Windows 版尚待实机验证。</p><p>具体效果取决于 iOS 版本、开发者连接状态和目标 App。部分 App 会识别或忽略模拟定位。发送后请在手机上核对实际位置；使用完毕请停止模拟并确认恢复。</p></details><details><summary>关掉网页就会停止模拟吗？</summary><p>不会。请先在本机控制台点击“停止模拟”，在 iPhone 上确认恢复真实位置，再关闭终端。断线、强制退出和重启后的状态需要在手机上检查。</p></details><details><summary>下载包里包含什么？</summary><p>自动启动器、单页地图控制台、使用说明和测试源码。包内没有任何人的高德密钥、手机配对记录或运行缓存。首次启动从官方发布源下载运行工具、Python 和连接组件，保存在助手目录。</p><a class="quiet-link" href="./downloads/README.md" target="_blank" rel="noopener">查看使用说明 ↗</a></details></div></section>
+      <section class="faq" id="questions" aria-labelledby="faq-heading"><div class="section-heading"><h2 id="faq-heading">常见问题</h2><span>遇到问题，从这里开始</span></div><div class="faq-grid"><details><summary>打开网站就能修改手机定位吗？</summary><p>网站提供公开下载和使用入口。实际的定位操作在你自己的电脑上执行，需要启动连接助手并通过 USB 连接自己的 iPhone。网页本身不能直接修改 iPhone 系统定位。</p></details><details><summary>现在还要申请高德 Key 吗？</summary><p>不需要。默认使用免配置地图，打开即可搜索、选点。如果更习惯高德，可以在“地图设置”中切换并填写自己的 Key；这是可选项。</p><p>免配置地图依赖公共服务，中文地点覆盖、网络可用性可能与高德不同。搜索不到时，可以补充城市名称、点击地图选点，或切换高德。</p></details><details><summary>助手启动失败，或本机页面打不开？</summary><p>Mac 需要 macOS 13+，Windows 需要 10（22H2）或 11 的 Intel / AMD 64 位系统。保持启动窗口开启。首次自动下载组件需要网络；下载中断时重新双击启动即可重试。默认端口被占用时，助手会自动选择其他端口并打开页面。可以把启动窗口里显示的新网址填入上方“其他地址”。</p><p>看到“Apple 无法验证”的提示时，请按下载按钮下方的<a href="#first-open-guide">首次打开步骤</a>操作。当前 Mac 助手未签名和公证，需要由使用者在自己的 Mac 上确认。如果 Windows 控制台能打开但读不到 iPhone，请先点“刷新设备”，再按 <a href="#windows-guide">Windows 首次使用</a> 中对应的提示排查。</p></details><details><summary>支持所有 iPhone 和 App 吗？</summary><p>Windows 简易版推荐 iOS 17.4+，暂不支持 iOS 17.0–17.3.x；Windows ARM 暂不支持。Windows 版尚待实机验证。</p><p>具体效果取决于 iOS 版本、开发者连接状态和目标 App。部分 App 会识别或忽略模拟定位。发送后请在手机上核对实际位置；使用完毕请停止模拟并确认恢复。</p></details><details><summary>关掉网页就会停止模拟吗？</summary><p>不会。请先在本机控制台点击“停止模拟”，在 iPhone 上确认恢复真实位置，再关闭终端。断线、强制退出和重启后的状态需要在手机上检查。</p></details><details><summary>下载包里包含什么？</summary><p>自动启动器、单页地图控制台、使用说明和测试源码。包内没有任何人的高德密钥、手机配对记录或运行缓存。首次启动从官方发布源下载运行工具、Python 和连接组件，保存在助手目录。</p><a class="quiet-link" href="./downloads/README.md" target="_blank" rel="noopener">查看使用说明 ↗</a></details></div></section>
     </main>
     <footer><span>iPhone 定位 · 地图与设备测试工具</span><span>公开网站可自由访问，设备操作由使用者在本机完成。</span></footer>
   </div>
