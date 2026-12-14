@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 84" fill="none">
+  <defs>
+    <linearGradient id="edge" x2=".75" y2="1"><stop stop-color="#bfd8ff"/><stop offset=".4" stop-color="#83a5de"/><stop offset="1" stop-color="#4d75b7"/></linearGradient>
+    <linearGradient id="glass" x1=".35" x2=".7" y2="1"><stop stop-color="#e4f7ff"/><stop offset=".52" stop-color="#9acfff"/><stop offset="1" stop-color="#599afc"/></linearGradient>
+    <linearGradient id="tick" x1=".1" x2=".6" y2="1"><stop stop-color="#93f6d1"/><stop offset=".47" stop-color="#32d7af"/><stop offset="1" stop-color="#0ba581"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#3471dc" stop-opacity=".32"/><stop offset="1" stop-color="#326eda" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="47" cy="73" rx="42" ry="9" fill="url(#glow)"/>
+  <g transform="rotate(-9 42 40)">
+    <rect x="19" y="4" width="45" height="70" rx="10" fill="url(#edge)"/>
+    <rect x="22" y="4" width="43" height="69" rx="9" fill="#ebf6ff" stroke="#b3c8ee"/>
+    <rect x="25" y="7" width="37" height="63" rx="7" fill="url(#glass)"/>
+    <path d="M25 59Q28 35 46 35L62 31V61Q62 70 53 70H33Q25 70 25 62Z" fill="#578bff" opacity=".35"/>
+    <path d="M25 44Q35 38 36 25Q37 16 49 7H56Q62 7 62 15V18Q44 16 42 31Q41 42 25 52Z" fill="#fff" opacity=".32"/>
+    <rect x="36" y="10" width="15" height="4" rx="2" fill="#6585bc"/>
+    <path d="M36 66H50" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <circle cx="65" cy="52" r="19" fill="#0ca782" stroke="white" stroke-width="2.5"/>
+  <circle cx="65" cy="50" r="17.6" fill="url(#tick)"/>
+  <path d="M57 51L63 57L74 45" stroke="#fff" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
